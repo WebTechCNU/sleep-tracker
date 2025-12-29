@@ -1,0 +1,28 @@
+.calculatorSection{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.sleepBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sleepBtn:hover {
+  background-color: #4f7082;
+}
+
+.active {
+  background-color: #4a7dff;
+  color: white;
+}

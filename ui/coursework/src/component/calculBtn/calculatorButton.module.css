@@ -1,0 +1,12 @@
+.button{
+    padding: 18px 20px;
+    margin: 6px;
+    height: 70px;
+    width: 85px;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+}
