@@ -10,3 +10,13 @@
     border-radius: 16px;
     cursor: pointer;
 }
+
+
+.button:hover {
+  background-color: #4f7082;
+}
+
+.active {
+  background-color: #0f2c77;
+  color: white; 
+}

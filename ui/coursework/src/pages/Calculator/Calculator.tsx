@@ -1,12 +1,14 @@
-import React from 'react';
-import { useState } from 'react';
+import React from "react";
+import { useState } from "react";
 
-import styles from './Calculator.module.css';
+import styles from "./Calculator.module.css";
 
-import Layout from '../../component/layout/Layout';
-import Header from '../../component/header/Header';
+import Layout from "../../component/layout/Layout";
+import Header from "../../component/header/Header";
 
-import CalculatorButton from '../../component/calculBtn/сalculatorButton';
+import SleepResult from "./CalculatorResult";
+
+import CalculatorButton from "../../component/calculBtn/сalculatorButton";
 
 type AgeRange = {
   label: string;
@@ -28,9 +30,56 @@ const ranges: AgeRange[] = [
   { label: "65+", unit: "років" },
 ];
 
-
 export default function Calculator() {
-     const [active, setActive] = useState<"wake" | "sleep">("wake");
+  const [active, setActive] = useState<"wake" | "sleep">("wake");
+  const [selectedAge, setSelectedAge] = useState<string>("");
+  const [time, setTime] = useState<string>("22:30");
+
+  const [showResult, setShowResult] = useState(false);
+
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    // Перевірка чи вибрано віковий діапазон
+    if (!selectedAge) {
+      alert("Будь ласка, виберіть віковий діапазон");
+      return;
+    }
+
+    // Збираємо всі дані форми
+    const formData = {
+      ageRange: selectedAge,
+      mode: active,
+      time: `${time}`,
+    };
+
+    console.log("Відправляємо дані:", formData);
+
+    // try {
+    //   // Відправка на бекенд
+    //   const response = await fetch('/api/calculate-sleep', {
+    //     method: 'POST',
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //     },
+    //     body: JSON.stringify(formData),
+    //   });
+
+    //   if (response.ok) {
+    //     const result = await response.json();
+    //     console.log("Відповідь від сервера:", result);
+    //     // Тут можна обробити відповідь (показати результати)
+    //   } else {
+    //     console.error("Помилка відправки:", response.statusText);
+    //   }
+    // } catch (error) {
+    //   console.error("Помилка:", error);
+    // }
+
+    
+  setShowResult(true);
+  };
 
   return (
     <>
@@ -38,38 +87,70 @@ export default function Calculator() {
       <section className={styles.calculatorSection}>
         <Layout>
           <h1 className={styles.headline}>Калькулятор сну</h1>
-          <p className={styles.subHeadline}>Віковий діапазон</p>
-          <p className={styles.text}>Графік сну</p>
-
-          <section className={styles.buttons}>
-            {ranges.map(range => (
-              <CalculatorButton key={range.label} Age={range.label} timeIntrval={range.unit} />
-            ))}
+          {showResult ? (
+            <SleepResult
+              ageRange={selectedAge}
+              mode={active}
+              time={time}
+              onBack={() => setShowResult(false)}
+            />
+          ) : (
+          <>
+          <section className={styles.divider}>
+            <p className={styles.subHeadline}>Віковий діапазон</p>
+            <p className={styles.subHeadline2}>Графік сну</p>
           </section>
+          <form onSubmit={handleSubmit}>
+            <section className={styles.buttons}>
+              {ranges.map((range) => (
+                <CalculatorButton
+                  key={range.label}
+                  Age={range.label}
+                  timeIntrval={range.unit}
+                  onClick={() => setSelectedAge(range.label)}
+                  isActive={selectedAge === range.label}
+                />
+              ))}
+            </section>
 
-             <section className={styles.rightEl}>
-      <button
-        className={`${styles.sleepBtn} ${
-          active === "wake" ? styles.active : ""
-        }`}
-        onClick={() => setActive("wake")}
-      >
-        Хочу прокинутися
-      </button>
+            <section className={styles.rightEl}>
+              <button
+                type="button"
+                className={`${styles.sleepBtn} ${
+                  active === "wake" ? styles.active : ""
+                }`}
+                onClick={() => setActive("wake")}
+              >
+                Хочу прокинутися о
+              </button>
 
-      <button
-        className={`${styles.sleepBtn} ${
-          active === "sleep" ? styles.active : ""
-        }`}
-        onClick={() => setActive("sleep")}
-      >
-        Хочу лягти спати
-      </button>
-    </section>  
+              <button
+                type="button"
+                className={`${styles.sleepBtn} ${
+                  active === "sleep" ? styles.active : ""
+                }`}
+                onClick={() => setActive("sleep")}
+              >
+                Хочу лягти спати о
+              </button>
 
+              
+                <input
+                  className={styles.timeInput}
+                  type="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                />
+              
 
-
-
+              <button type="submit" className={styles.calculateBtn}>
+                Розрахувати
+              </button>
+            
+            </section>
+          </form>
+          </>
+          )}
         </Layout>
       </section>
     </>

@@ -1,0 +1,42 @@
+.field{
+    background-color: white;
+    width: 250px;
+    border-radius: 20px;
+    
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.iconWrapper {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #87ceeb;
+  margin: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.timeng{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.recomandTime{
+    margin-top: 10px;
+    font-weight: 500;
+    font-size: 32px;
+}
+
+.generalTime{
+    color: #7b7e7f;
+    font-size: 14px;
+    
+}

@@ -3,15 +3,15 @@
   height: 100vh;
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -1; 
   pointer-events: none;
 }
 
 .gridContainer {
   display: grid;
   grid-template-columns: 1fr 5fr 1fr 0.5fr ;
-  grid-template-rows:  1fr 1fr 1fr 5fr ;
-  height: 90%;
+  grid-template-rows:  1fr 1fr 1fr 5fr  ;
+  height: 95%;
 }
 
 .wrapper {
@@ -34,6 +34,9 @@
 
 
 .sunItem {
+  /* pointer-events: auto;
+  cursor: pointer; */
+  
   grid-column: 3;
   grid-row: 2;
   justify-self: center;
@@ -47,3 +50,18 @@
   justify-self: end;
   align-self: start;
 }
+
+.cloudBelowRightItem {
+  grid-column: 3;
+  grid-row: 4;
+  justify-self: start;
+  align-self: end;
+} 
+
+.cloudBelowLeftItem {
+  grid-column: 1;
+  grid-row: 4;
+  justify-self: end;
+  align-self: end;
+}
+

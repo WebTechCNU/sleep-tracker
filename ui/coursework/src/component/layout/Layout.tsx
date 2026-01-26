@@ -8,9 +8,11 @@ export default function Layout({ children }: React.PropsWithChildren<{}>) {
         <div className={styles.wrapper}>
             <section className={styles.layout}>
                 <section className={styles.gridContainer}>
-                    <CloudIcon className={styles.cloudTopLeftItem} width={85} />
                     <SunIcon className={styles.sunItem} width={110} height={110} />
+                    <CloudIcon className={styles.cloudTopLeftItem} width={85} />
                     <CloudIcon width={65} className={styles.cloudTopRightItem} />
+                    <CloudIcon width={85} className={styles.cloudBelowRightItem} />
+                    <CloudIcon width={65} className={styles.cloudBelowLeftItem} />
                 </section>
             </section>
 
