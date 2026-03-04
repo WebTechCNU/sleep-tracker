@@ -24,7 +24,7 @@ export default function MainPage() {
                                 <Card to="/diary" title="Sleep Diary" icon = {<BookIcon size={32}  />} />
                                 <Card to="/statistics" title="Daily Tip" icon = {<LightBulbIcon size={32}  />} />
                                 <Card to="/calculator" title="Sleep Calcul" icon = {<ClockIcon size={32}  />} />
-                                <Card to="/diary" title="Relax Zone" icon = {<LeafIcon size={32}  />} />                
+                                <Card to="/Relax" title="Relax Zone" icon = {<LeafIcon size={32}  />} />                
                             </section>
                     </Layout>
                 </section>

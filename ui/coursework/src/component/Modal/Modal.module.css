@@ -1,0 +1,203 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background-color: #f4f9fd;
+  padding: 10px;
+  border-radius: 8px;
+  color: #000;
+  border-radius: 20px;
+
+  width: 375px;
+}
+
+.title {
+  font-size: 1.8rem;
+}
+
+/* <section className={styles.sleepTimes}> */
+
+.inptTime {
+  width: 235px;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  margin: 0 10px;
+  
+}
+/* </section> */
+
+ /* <section className={styles.sleepQuality}> */
+
+.moodButton {
+  all: unset;
+  font-size: 4.0rem;
+  margin: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.moodButton:hover {
+  font-size: 5.4rem;
+}
+
+.activet {
+  font-size: 5.4rem;
+  transform: scale(1.2);
+  filter: drop-shadow(0 3px 3px #939799);
+}
+
+.moodTitle{
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+/* </section> */
+
+/* <section className={styles.notes}> */
+
+.textarea {
+  width: 90%;
+  height: 80px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.notes p {
+  margin: 2px;
+  margin-left: 10px;
+  font-size: 16px;
+  text-align: left;
+}
+
+/* </section> */
+
+ /* <section className={styles.sleepTimes}>*/
+    
+
+.inptTime{
+  width: 120px;
+  height: 40px;
+  padding: 2px;
+  border-radius: 26px;
+  border: 1px solid #ccc;
+  font-size: 2rem;
+}
+
+.timeInputs p {
+  margin-bottom: 8px;
+}
+
+.timeInputs {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-size: 16px;
+} 
+
+.inptTime::-webkit-datetime-edit-text {
+ 
+  color: #2a2c2d;
+  font-weight: 500;
+}
+
+.inptTime::-webkit-datetime-edit-hour-field {
+  margin-left: 45%;
+}
+
+.duration{
+  font-size: 14px;
+  color: #646768;
+}
+
+/* </section> */
+
+/* <section className={styles.buttons}> */
+
+.saveButton {
+  padding: 12px 1px;
+  width: 90%;
+  
+  background: #FFA726;
+  
+  border: none;
+  border-radius: 25px;
+  
+  color: #2C2C2C;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  
+  cursor: pointer;
+
+  margin-top: 10px;
+}
+
+.updateButton{
+   padding: 12px 1px;
+  width: 42%;
+  
+  background: #FFA726;
+  
+  border: none;
+  border-radius: 25px;
+  
+  color: #2C2C2C;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  
+  cursor: pointer;
+
+}
+
+.deletButton{
+  padding: 12px 1px;
+  width: 42%;
+  
+  background: #f62130;
+  
+  border: none;
+  border-radius: 25px;
+  
+  color: #2C2C2C;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  
+  cursor: pointer;
+
+  margin-left: 6%;
+}
+
+.cancelButton {
+  padding: 12px 1px;
+  width: 90%;
+  
+  background: #c7c3c3;
+  
+  border: none;
+  border-radius: 25px;
+  
+  color: #2C2C2C;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+
+  margin-top: 10px;
+}
+
+/* </section> */

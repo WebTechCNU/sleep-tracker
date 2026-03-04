@@ -96,7 +96,6 @@
 }
 
 
-     /* Суміш claude.ai  і stackoverflow.com краще не чіпати  */
 /* Стилізація time input */
 .timeInput{
   border: 2px solid #e0e0e0;
@@ -110,31 +109,31 @@
   min-width: 280px;
 }
 
-input[type=time]:hover {
+.timeInput:hover {
   border-color: #4f7082;
 }
 
-input[type=time]:focus {
+.timeInput:focus {
   outline: none;
   border-color: #0f2c77;
   box-shadow: 0 0 0 3px rgba(15, 44, 119, 0.1);
 }
 
 /* Wrapper для полів часу */
-input[type=time]::-webkit-datetime-edit-fields-wrapper {
+.timeInput::-webkit-datetime-edit-fields-wrapper {
   display: flex;
   align-items: center;
 }
 
 /* Роздільник між годинами та хвилинами */
-input[type=time]::-webkit-datetime-edit-text {
+.timeInput::-webkit-datetime-edit-text {
   padding: 0 6px;
   color: #2a2c2d;
   font-weight: 500;
 }
 
 /* Поле годин */
-input[type=time]::-webkit-datetime-edit-hour-field {
+.timeInput::-webkit-datetime-edit-hour-field {
   background-color: #f2f4f5;
   border-radius: 8px;
   padding: 8px 32px;
@@ -144,14 +143,14 @@ input[type=time]::-webkit-datetime-edit-hour-field {
   transition: all 0.2s;
 }
 
-input[type=time]::-webkit-datetime-edit-hour-field:focus {
+.timeInput::-webkit-datetime-edit-hour-field:focus {
   background-color: #0f2c77;
   color: white;
   outline: none;
 }
 
 /* Поле хвилин */
-input[type=time]::-webkit-datetime-edit-minute-field {
+.timeInput::-webkit-datetime-edit-minute-field {
   background-color: #f2f4f5;
   border-radius: 8px;
   padding: 8px 32px;
@@ -160,14 +159,14 @@ input[type=time]::-webkit-datetime-edit-minute-field {
   transition: all 0.2s;
 }
 
-input[type=time]::-webkit-datetime-edit-minute-field:focus {
+.timeInput::-webkit-datetime-edit-minute-field:focus {
   background-color: #0f2c77;
   color: white;
   outline: none;
 }
 
 /* Поле AM/PM */
-input[type=time]::-webkit-datetime-edit-ampm-field {
+.timeInput::-webkit-datetime-edit-ampm-field {
   background-color: #0f2c77;
   border-radius: 8px;
   color: #fff;
@@ -176,7 +175,7 @@ input[type=time]::-webkit-datetime-edit-ampm-field {
   margin-left: 8px;
 }
 
-input[type=time]::-webkit-datetime-edit-ampm-field:focus {
+.timeInput::-webkit-datetime-edit-ampm-field:focus {
   background-color: #824f58;
   outline: none;
 }
@@ -187,7 +186,7 @@ input[type=time]::-webkit-clear-button {
 }
 
 /* Приховуємо стрілки */
-input[type=time]::-webkit-inner-spin-button {
+.timeInput::-webkit-inner-spin-button {
   display: none;
 }
 

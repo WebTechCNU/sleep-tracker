@@ -31,7 +31,7 @@ const ranges: AgeRange[] = [
 ];
 
 export default function Calculator() {
-  const [active, setActive] = useState<"wake" | "sleep">("wake");
+  const [active, setActive] = useState<"wake" | "sleep" >("wake");
   const [selectedAge, setSelectedAge] = useState<string>("");
   const [time, setTime] = useState<string>("22:30");
 

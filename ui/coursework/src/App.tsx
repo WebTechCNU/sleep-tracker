@@ -5,12 +5,14 @@ import { BrowserRouter as Router, Routes, Route, Link, useNavigate, createBrowse
 import MainPage from './pages/Main Page/MainPage';
 import NotFound from './pages/Not Found/NotFound';
 import Calculator from './pages/Calculator/Calculator';
+import Diary from './pages/Diary/Diary';
+import StatisticsPage from './pages/Statistics/Statistics';
 
-const router = createBrowserRouter([{
-  path: '/', 
-  element: <MainPage />,
-  errorElement: <NotFound />
-}]);
+// const router = createBrowserRouter([{
+//   path: '/', 
+//   element: <MainPage />,
+//   errorElement: <NotFound />
+// }]);
 
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
           <Route path="/" element={<MainPage />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/calculator" element={<Calculator/>} />
+          <Route path="/diary" element={<Diary/>} />
+          <Route path="/statistics" element={<StatisticsPage/>} />
         </Routes>
       </Router>
     </div>

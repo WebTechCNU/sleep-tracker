@@ -1,0 +1,33 @@
+.periodSelector {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #f0f5f9;
+  border-radius: 25px;
+  padding: 5px;
+}
+
+.button {
+  background: transparent;
+  border: none;
+  border-radius: 18px;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #5a6a78;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background-color: #d4dde5;
+  color: #2c3e50;
+}
+
+.button.active {
+  background-color: #FFA726;
+  color: #2C2C2C;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(245, 166, 35, 0.35);
+}

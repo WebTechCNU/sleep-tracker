@@ -1,0 +1,78 @@
+.dreamJournal {
+    border: none;
+    border-radius: 20px;
+    background-color: #f0f5f9;
+    width: 100%;
+    max-width: 466px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    cursor: pointer;
+
+}
+
+.dreamJournal:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+
+.dreamJournal:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sticker {
+    font-size: 56px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.textContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.time {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+
+    display: flex;
+
+}
+
+.quality {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 4px 0;
+
+    display: flex;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4a5568;
+    margin: 0px 0 0 0;
+    text-align: left;
+    
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
