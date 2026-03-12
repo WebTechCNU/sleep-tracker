@@ -73,7 +73,7 @@
 }
 
 .day:hover {
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgb(156, 131, 131);
   transform: scale(1.1);
 }
 
@@ -96,4 +96,9 @@
 
 .selected.outsideMonth {
     opacity: 0.6;
+}
+
+.inRange{
+    background-color: rgba(47, 62, 117, 0.2);
+    color: #2F3E75;
 }

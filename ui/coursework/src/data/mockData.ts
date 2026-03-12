@@ -41,5 +41,19 @@ export const fullMockDatabase: SleepRecord[] = [
   { "id": "37", "date": "2026-03-01", "timeSleep": "00:15", "timeWake": "09:30", "duration": "09:15", "mood": "Good"},
   { "id": "38", "date": "2026-03-02", "timeSleep": "23:45", "timeWake": "07:00", "duration": "07:15", "mood": "Average", "notes": "Трохи розбитий стан зранку." },
   { "id": "39", "date": "2026-03-03", "timeSleep": "22:30", "timeWake": "06:45", "duration": "08:15", "mood": "Good", "notes": "Нормальний сон." },
-  { "id": "40", "date": "2026-03-04", "timeSleep": "19:30", "timeWake": "22:45", "duration": "03:15", "mood": "Good", "notes": "Нормальний сон." }    
-];
+  { "id": "40", "date": "2026-03-04", "timeSleep": "19:30", "timeWake": "22:45", "duration": "03:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "41", "date": "2026-03-05", "timeSleep": "19:30", "timeWake": "22:45", "duration": "03:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "42", "date": "2026-03-06", "timeSleep": "19:30", "timeWake": "22:45", "duration": "13:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "43", "date": "2026-03-07", "timeSleep": "19:30", "timeWake": "22:45", "duration": "03:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "44", "date": "2026-03-08", "timeSleep": "22:50", "timeWake": "06:50", "duration": "08:00", "mood": "Excellent", "notes": "Слухав звуки дощу в Релакс зоні, допомогло!" },
+  { "id": "45", "date": "2026-03-09", "timeSleep": "23:30", "timeWake": "07:15", "duration": "07:45", "mood": "Good"},
+  { "id": "46", "date": "2026-03-10", "timeSleep": "23:00", "timeWake": "07:00", "duration": "08:00", "mood": "Good"},
+  { "id": "47", "date": "2026-03-11", "timeSleep": "01:00", "timeWake": "10:00", "duration": "09:00", "mood": "Excellent", "notes": "Вихідні!" },
+  { "id": "48", "date": "2026-03-12", "timeSleep": "00:15", "timeWake": "09:30", "duration": "09:15", "mood": "Good"},
+  { "id": "49", "date": "2026-03-13", "timeSleep": "23:45", "timeWake": "07:00", "duration": "07:15", "mood": "Average", "notes": "Трохи розбитий стан зранку." },
+  { "id": "50", "date": "2026-03-14", "timeSleep": "23:30", "timeWake": "05:45", "duration": "08:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "51", "date": "2026-03-15", "timeSleep": "19:30", "timeWake": "22:45", "duration": "03:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "52", "date": "2026-03-16", "timeSleep": "19:30", "timeWake": "22:45", "duration": "03:15", "mood": "Good", "notes": "Нормальний сон." },
+  { "id": "53", "date": "2026-03-17", "timeSleep": "19:30", "timeWake": "22:45", "duration": "13:15", "mood": "Good", "notes": "Нормальний сон." },
+           
+];        

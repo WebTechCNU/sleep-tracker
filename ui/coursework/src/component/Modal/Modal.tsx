@@ -102,7 +102,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, initialData }) =>
         <section className={styles.sleepTimes}>
           <div className={styles.timeInputs}>
             <div>
-              <p>Лягти</p>
+              <p>Ляг</p>
               <input 
                 type="time" 
                 className={styles.inptTime} 
@@ -112,7 +112,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, initialData }) =>
             </div>
 
             <div>
-              <p>Прокинутися</p>
+              <p>Прокинувся</p>
               <input 
                 type="time" 
                 className={styles.inptTime} 

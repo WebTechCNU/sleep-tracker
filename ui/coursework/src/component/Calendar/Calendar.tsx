@@ -1,46 +1,54 @@
 import React, { useState } from 'react';
 import { 
   format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, 
-  eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths, isToday
+  eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths, isToday, isWithinInterval
 } from 'date-fns';
 import { uk } from 'date-fns/locale';
 import styles from './calendar.module.css'; 
 
 interface CalendarProps {
-  selectedDate: Date;
+  selectedDate?: Date | null; // Зробили необов'язковим для гнучкості
+  startDate?: Date | null;    // Новий пропс: початок періоду
+  endDate?: Date | null;      // Новий пропс: кінець періоду
   onDateSelect: (date: Date) => void;
-  //пропс для карти настроїв
-  sleepMoodMap: Record<string, string>; 
+  sleepMoodMap?: Record<string, string>; // Зробив необов'язковим, щоб не ламалось, якщо карти немає
 }
 
-// Функція для визначення кольору за настроєм
 const getMoodColor = (mood: string) => {
+    // ... ваш код залишається без змін
     switch(mood) {
-        case "Excellent": return "#4caf50"; // Зелений
-        case "Good": return "#8bc34a";      // Світло-зелений
-        case "Average": return "#ffeb3b";   // Жовтий
-        case "Bad": return "#ff9800";       // Помаранчевий
-        case "Terrible": return "#f44336";  // Червоний
+        case "Excellent": return "#4caf50";
+        case "Good": return "#8bc34a";
+        case "Average": return "#ffeb3b";
+        case "Bad": return "#ff9800";
+        case "Terrible": return "#f44336";
         default: return "transparent";
     }
 };
 
-const Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateSelect, sleepMoodMap }) => {
-  const [currentDate, setCurrentDate] = useState(new Date());
+const Calendar: React.FC<CalendarProps> = ({ 
+    selectedDate, 
+    startDate, 
+    endDate, 
+    onDateSelect, 
+    sleepMoodMap = {} 
+}) => {
+  const [currentDate, setCurrentDate] = useState(startDate || selectedDate || new Date());
 
   const nextMonth = () => setCurrentDate(addMonths(currentDate, 1));
   const prevMonth = () => setCurrentDate(subMonths(currentDate, 1));
 
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(monthStart);
-  const startDate = startOfWeek(monthStart, { weekStartsOn: 1 });
-  const endDate = endOfWeek(monthEnd, { weekStartsOn: 1 });
+  const gridStartDate = startOfWeek(monthStart, { weekStartsOn: 1 });
+  const gridEndDate = endOfWeek(monthEnd, { weekStartsOn: 1 });
 
-  const calendarDays = eachDayOfInterval({ start: startDate, end: endDate });
+  const calendarDays = eachDayOfInterval({ start: gridStartDate, end: gridEndDate });
   const weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
 
   return (
     <div className={styles.container}>
+      {/* Шапка календаря (без змін) */}
       <div className={styles.header}>
         <button onClick={prevMonth} className={styles.navButton}>&lt;</button>
         <h2 className={styles.title}>
@@ -57,19 +65,26 @@ const Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateSelect, sleepMo
 
       <div className={styles.grid}>
         {calendarDays.map((day) => {
-            const isSelected = isSameDay(day, selectedDate);
             const isCurrentMonth = isSameMonth(day, monthStart);
             const isTodayDate = isToday(day);
-
             
+            // Логіка підсвічування діапазону або однієї дати
+            const isSelectedSingle = selectedDate ? isSameDay(day, selectedDate) : false;
+            const isSelectedStart = startDate ? isSameDay(day, startDate) : false;
+            const isSelectedEnd = endDate ? isSameDay(day, endDate) : false;
+            
+            // Чи знаходиться день між початком і кінцем?
+            const isInRange = startDate && endDate && isWithinInterval(day, { start: startDate, end: endDate });
+
             const dateKey = format(day, 'yyyy-MM-dd');
             const dayMood = sleepMoodMap[dateKey]; 
 
             const dayClasses = `
               ${styles.day} 
               ${!isCurrentMonth ? styles.outsideMonth : ''} 
-              ${isSelected ? styles.selected : ''}
               ${isTodayDate ? styles.today : ''}
+              ${isSelectedSingle || isSelectedStart || isSelectedEnd ? styles.selected : ''}
+              ${isInRange && !isSelectedStart && !isSelectedEnd ? styles.inRange : ''} 
             `;
 
             return (
@@ -80,13 +95,8 @@ const Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateSelect, sleepMo
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} 
               >
                 <span>{format(day, 'd')}</span>
-                
-               
                 <div style={{
-                    height: '6px',
-                    width: '6px',
-                    borderRadius: '50%',
-                    marginTop: '2px', 
+                    height: '6px', width: '6px', borderRadius: '50%', marginTop: '2px', 
                     backgroundColor: dayMood ? getMoodColor(dayMood) : 'transparent'
                 }} />
               </div>

@@ -1,9 +1,11 @@
 .container {
+  box-sizing: border-box;
   background-color: #f0f5f9;
   border-radius: 16px;
   padding: 15px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  height: 250px;
+  height: 240px;
+  width: 260px;
   display: flex;
   flex-direction: column;
   aspect-ratio: 1;

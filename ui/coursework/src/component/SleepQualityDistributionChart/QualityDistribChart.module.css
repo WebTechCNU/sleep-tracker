@@ -1,0 +1,26 @@
+.cardContainer {
+  
+  height: 240px;
+  background-color: #f0f5f9;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.chartTitle {
+  margin: 0 0 3px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333333;
+  text-align: left;
+}
+
+.chartWrapper {
+  flex-grow: 1;
+  width: 100%;
+  min-height: 170px; 
+  position: relative;
+}

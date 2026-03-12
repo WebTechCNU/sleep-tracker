@@ -141,7 +141,7 @@ export default function Diary() {
                     </div>
 
                     <section className={styles.WeeklyStatsSection}>
-                        <WeeklyStats/>
+                        <WeeklyStats records={fullMockDatabase} /> 
                     </section>
 
                     <Modal 
