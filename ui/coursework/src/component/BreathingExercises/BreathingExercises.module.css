@@ -1,0 +1,74 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+/* Збільшили з 300 → 380px щоб висота блоку була пропорційна до двох рядів карточок */
+.circleWrap {
+  position: relative;
+  width: 380px;
+  height: 380px;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.centerText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.phaseLabel {
+  font-size: 24px;
+  font-weight: 500;
+  transition: color 0.6s ease;
+}
+
+.phaseSecs {
+  font-size: 15px;
+  color: rgba(80, 80, 80, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  .phaseSecs {
+    color: rgba(220, 220, 220, 0.45);
+  }
+}
+
+.countdown {
+  font-size: 52px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.startBtn {
+  padding: 11px 36px;
+  border-radius: 100px;
+  border: 1px solid rgba(100, 100, 100, 0.25);
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  color: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.startBtn:hover {
+  background: rgba(100, 100, 100, 0.08);
+  border-color: rgba(100, 100, 100, 0.4);
+}
+
+.startBtn:active {
+  transform: scale(0.97);
+}

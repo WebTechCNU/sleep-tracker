@@ -1,0 +1,150 @@
+.relaxZone {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;   
+  align-items: center;      
+  gap: 64px;                
+  padding: 20px 60px;
+}
+
+/* ── Ліва частина ── */
+.breathingExercises {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.breathingTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #19222a;
+  margin-bottom: 4px;
+  align-self: center;
+}
+
+/* ── Права частина ── */
+.soundsForSleep {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.soundsHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.soundsTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #19222a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countdown {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(25, 34, 42, 0.5);
+}
+
+/* ── Таймер-пілюлі ── */
+.timerRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 100px;
+  padding: 5px 8px;
+  backdrop-filter: blur(8px);
+  width: fit-content;
+}
+
+.timerBtn {
+  padding: 6px 16px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #19222a;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.timerBtn:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.timerBtnActive {
+  background: #3c3efd;
+  color: #ffffff;
+}
+
+.timerBtnActive:hover {
+  background: #3c3efd;
+}
+
+.timerDivider {
+  width: 1px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+/* ── Кастомний input ── */
+.customInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 100px;
+  background: #3c3efd;
+}
+
+.customInput {
+  width: 44px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  outline: none;
+  text-align: center;
+ 
+}
+
+.customInput::-webkit-outer-spin-button,
+.customInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.customInput::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 400;
+}
+
+.customInputLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Грід ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+}

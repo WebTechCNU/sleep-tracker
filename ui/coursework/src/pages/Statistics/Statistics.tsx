@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import { format, subDays, subMonths, startOfDay } from 'date-fns';
 
 import Layout from "../../component/layout/Layout";
