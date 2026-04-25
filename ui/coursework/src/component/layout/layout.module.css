@@ -1,16 +1,18 @@
 .layout {
-  background: linear-gradient(#87CEEA, #DFEFF8);
+
+  background: var(--bg-gradient);
+
   height: 100vh;
   position: fixed;
   inset: 0;
-  z-index: -1; 
+  z-index: -1;
   pointer-events: none;
 }
 
 .gridContainer {
   display: grid;
-  grid-template-columns: 1fr 5fr 1fr 0.5fr ;
-  grid-template-rows:  1fr 1fr 1fr 5fr  ;
+  grid-template-columns: 1fr 5fr 1fr 0.5fr;
+  grid-template-rows: 1fr 1fr 1fr 5fr;
   height: 95%;
 }
 
@@ -24,7 +26,6 @@
   pointer-events: auto;
 }
 
-
 .cloudTopLeftItem {
   grid-column: 1;
   grid-row: 2;
@@ -32,17 +33,12 @@
   align-self: start;
 }
 
-
 .sunItem {
-  /* pointer-events: auto;
-  cursor: pointer; */
-  
   grid-column: 3;
   grid-row: 2;
   justify-self: center;
   align-self: start;
 }
-
 
 .cloudTopRightItem {
   grid-column: 2;
@@ -56,7 +52,7 @@
   grid-row: 4;
   justify-self: start;
   align-self: end;
-} 
+}
 
 .cloudBelowLeftItem {
   grid-column: 1;
@@ -64,4 +60,3 @@
   justify-self: end;
   align-self: end;
 }
-

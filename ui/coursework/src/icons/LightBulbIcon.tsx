@@ -1,6 +1,6 @@
 export default function LightBulbIcon({ 
     size = 24, 
-    stroke = "#0A1836",
+    stroke = "currentColor",
     className = "" 
 }) {
     return (

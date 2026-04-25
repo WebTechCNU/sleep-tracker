@@ -11,3 +11,39 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* ─── СВІТЛА ТЕМА (за замовчуванням) ──────────────────────────────────────── */
+:root, [data-theme="light"] {
+  --bg-gradient: linear-gradient(#87CEEA, #DFEFF8);
+  --bg-card:        #f4f9fd;
+  --bg-input:       #ffffff;
+  --icon-bg:        #87ceeb;
+  --text-primary:   #0A1836;
+  --text-secondary: #646768;
+  --text-header:    #1f0229;
+  --border-color:   #ccc;
+  --accent:         #FFA726;
+
+    --shadow-card:       0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-active:     0 8px 28px rgba(79, 195, 247, 0.22);
+  --play-btn-bg:       rgba(79, 195, 247, 0.18);
+  --play-btn-bg-hover: rgba(79, 195, 247, 0.32);
+}
+
+/* ─── ТЕМНА ТЕМА ──────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+   --bg-gradient: linear-gradient(#0A1837, #172B55);  /* такий темно-синій як на скріні */
+   --bg-card:        #1a3057;
+  --bg-input:       #162535;
+  --icon-bg:        #0a1836;
+  --text-primary:   #e8edf2;
+  --text-secondary: #8a9bb0;
+  --text-header:    #e8edf2;
+  --border-color:   #2e4057;
+  --accent:         #FFA726;
+
+  --shadow-card:       0 6px 20px rgba(0, 0, 0, 0.3);
+  --shadow-active:     0 8px 28px rgba(79, 195, 247, 0.18);
+  --play-btn-bg:       rgba(255, 255, 255, 0.1);
+  --play-btn-bg-hover: rgba(255, 255, 255, 0.18);
+}

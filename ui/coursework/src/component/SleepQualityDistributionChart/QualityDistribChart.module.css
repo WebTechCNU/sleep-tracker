@@ -1,7 +1,7 @@
 .cardContainer {
   
   height: 240px;
-  background-color: #f0f5f9;
+  background-color: var(--bg-card);
   border-radius: 24px;
   padding: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
@@ -14,7 +14,7 @@
   margin: 0 0 3px 0;
   font-size: 16px;
   font-weight: 700;
-  color: #333333;
+  color: var(--text-primary);
   text-align: left;
 }
 

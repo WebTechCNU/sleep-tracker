@@ -1,0 +1,107 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 32px 28px;
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon {
+    font-size: 2.8rem;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-header);
+    flex: 1;
+    margin: 0;
+}
+
+.closeBtn {
+    all: unset;
+    font-size: 1.8rem;
+    color: #999;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: color 0.2s;
+}
+
+.closeBtn:hover {
+    color: #666;
+}
+
+.context {
+    font-size: 1.3rem;
+    color: #888;
+    margin: 0;
+}
+
+.tipBox {
+    background: #e8edf2;;
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e8e8e8;
+}
+
+.tipText {
+    font-size: 1.6rem;
+    color: #2c2c2c;
+    line-height: 1.6;
+    margin: 0;
+    text-align: center;
+}
+
+.counter {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #aaa;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.navBtn {
+    flex: 1;
+    padding: 12px;
+    background: #FFA726;
+    border: none;
+    border-radius: 25px;
+    color: #2c2c2c;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.navBtn:hover {
+    opacity: 0.85;
+}

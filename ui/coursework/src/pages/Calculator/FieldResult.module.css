@@ -1,5 +1,5 @@
 .field{
-    background-color: white;
+    background-color: var(--bg-card);
     width: 250px;
     border-radius: 20px;
     
@@ -13,7 +13,7 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: #87ceeb;
+  background: var(--icon-bg);
   margin: 10px;
 
   display: flex;

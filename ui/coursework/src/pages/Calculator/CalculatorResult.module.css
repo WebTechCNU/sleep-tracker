@@ -1,7 +1,7 @@
 .headline{
     font-size: 24px;
     font-weight: 500;
-    color: #2a2c2d;
+    color: var(--text-secondary);
     margin-bottom: 20px;
 }
 
@@ -18,8 +18,8 @@
 }
 
 .goBackBtn{
-    background: white;
-    color: #000000;
+    background: var(--bg-input);
+    color: var(--text-primary);
     border: none;
     padding: 10px 20px;
     font-size: 16px;

@@ -1,6 +1,6 @@
 export default function LeafIcon({ 
     size = 24, 
-    stroke = "#0A1836",
+    stroke = "currentColor",
      className = "" 
 }) {
     return (

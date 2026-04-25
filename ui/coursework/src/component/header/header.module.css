@@ -6,29 +6,44 @@
     
 }
 
-/* Лівий контейнер */
-.leftSide {
+/* Лого як посилання */
+.logo {
     display: flex;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--text-header);
+    margin: 0;
 }
 
 /* Правий контейнер */
 .rightSide {
     display: flex;
+    align-items: center;
     gap: 10px;
 }
 
-.title {
-    font-size: 2.5rem;
-    color: #1f0229;
-    margin: 0;
-}
-
 .link {
-    color: #1f0229;
+    color: var(--text-header);
     font-size: 1.7rem;
     text-decoration: none;
     margin-right: 5rem;
 }
 
+/* Перемикач теми */
+.themeToggle {
+    all: unset;
+    font-size: 2.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.themeToggle:hover {
+    transform: scale(1.2);
+}

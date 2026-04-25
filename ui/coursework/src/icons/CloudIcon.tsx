@@ -1,7 +1,7 @@
 export default function CloudIcon({ 
     width = 104, 
     height = 48, 
-    fill = "#FFFFFF",
+    fill = "currentColor",
     className = ""
 }) {
     return (

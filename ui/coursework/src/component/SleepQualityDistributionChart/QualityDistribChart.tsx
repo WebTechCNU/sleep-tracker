@@ -2,25 +2,21 @@ import React, { useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import styles from "./QualityDistribChart.module.css";
 import { SleepRecord } from '../../types/sleep';
+import { useTheme } from '../../context/ThemeContext';
 
-// Палітра для 5 рівнів якості (від найкращого до найгіршого)
 const COLORS = {
-  excellent: '#4CAF50', // Чудово (Насичений зелений)
-  good: '#81C784',      // Добре (Світло-зелений)
-  normal: '#FFD54F',    // Нормально (Жовтий)
-  bad: '#FFA726',       // Погано (Помаранчевий)
-  terrible: '#FF4B4B'   // Жахливо (Червоний)
+  excellent: '#4CAF50',
+  good:      '#81C784',
+  normal:    '#FFD54F',
+  bad:       '#FFA726',
+  terrible:  '#FF4B4B'
 };
 
-// Функція для малювання відсотків рівно по центру кожного шматочка
 const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
   const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
   const x = cx + radius * Math.cos(-midAngle * Math.PI / 180);
   const y = cy + radius * Math.sin(-midAngle * Math.PI / 180);
-
-  // Не малюємо лейбл, якщо відсоток дуже малий (напр., < 5%), щоб цифри не налізали одна на одну
   if (percent < 0.05) return null;
-
   return (
     <text x={x} y={y} fill="white" textAnchor="middle" dominantBaseline="central" fontSize="12px" fontWeight="bold">
       {`${(percent * 100).toFixed(0)}%`}
@@ -28,46 +24,38 @@ const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, per
   );
 };
 
-// Інтерфейс для пропсів 
 interface SleepQualityChartProps {
   records: SleepRecord[];
 }
 
 const SleepQualityChart: React.FC<SleepQualityChartProps> = ({ records }) => {
-  
-  // Агрегація даних: рахуємо кількість ночей для кожної з 5 категорій
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
+  // ─── Кольори залежно від теми ─────────────────────────────────────────────
+  const textColor    = isLight ? '#333'    : '#e8edf2';
+  const tooltipBg    = isLight ? '#ffffff' : '#1c2a38';
+  const tooltipColor = isLight ? '#333'    : '#e8edf2';
+
   const { chartData, totalNights } = useMemo(() => {
-    // Лічильники для кожного стану
     let excellent = 0, good = 0, normal = 0, bad = 0, terrible = 0;
 
     records.forEach(record => {
-      // Нормалізуємо рядок: переводимо в нижній регістр і прибираємо зайві пробіли
       const moodStr = String(record.mood || '').toLowerCase().trim();
-
-      // Мапимо можливі рядки на наші лічильники (можеш додати свої варіанти)
-      if (['excellent', 'чудово', 'відмінно'].includes(moodStr)) {
-        excellent++;
-      } else if (['good', 'добре'].includes(moodStr)) {
-        good++;
-      } else if (['bad', 'погано'].includes(moodStr)) {
-        bad++;
-      } else if (['terrible', 'жахливо'].includes(moodStr)) {
-        terrible++;
-      } else {
-        // Все інше ('normal', 'нормально', порожні або невідомі значення) йде сюди
-        normal++;
-      }
+      if      (['excellent', 'чудово', 'відмінно'].includes(moodStr)) excellent++;
+      else if (['good', 'добре'].includes(moodStr))                   good++;
+      else if (['bad', 'погано'].includes(moodStr))                   bad++;
+      else if (['terrible', 'жахливо'].includes(moodStr))             terrible++;
+      else                                                             normal++;
     });
 
-    // Формуємо масив даних для Recharts. 
-    // Порядок тут = порядок у легенді зверху вниз.
     const data = [
-      { name: 'Чудово', value: excellent, color: COLORS.excellent },
-      { name: 'Добре', value: good, color: COLORS.good },
-      { name: 'Нормально', value: normal, color: COLORS.normal },
-      { name: 'Погано', value: bad, color: COLORS.bad },
-      { name: 'Жахливо', value: terrible, color: COLORS.terrible },
-    ].filter(item => item.value > 0); // Прибираємо категорії з 0 ночей
+      { name: 'Чудово',    value: excellent, color: COLORS.excellent },
+      { name: 'Добре',     value: good,      color: COLORS.good      },
+      { name: 'Нормально', value: normal,    color: COLORS.normal    },
+      { name: 'Погано',    value: bad,       color: COLORS.bad       },
+      { name: 'Жахливо',   value: terrible,  color: COLORS.terrible  },
+    ].filter(item => item.value > 0);
 
     return { chartData: data, totalNights: records.length };
   }, [records]);
@@ -76,59 +64,55 @@ const SleepQualityChart: React.FC<SleepQualityChartProps> = ({ records }) => {
     <div className={styles.cardContainer}>
       <h3 className={styles.chartTitle}>Розподіл якості сну</h3>
 
-     
-<div className={styles.chartWrapper} style={{ height: '250px', width: '100%' }}>
+      <div className={styles.chartWrapper} style={{ height: '250px', width: '100%' }}>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            
-            {/* Текст по центру кільця (Donut) */}
-            {/* cx і cy збігаються з координатами самого Pie */}
+
+            {/* Текст по центру кільця */}
             <text x="30%" y="54%" textAnchor="middle" dominantBaseline="middle">
-              <tspan x="28%" dy="-5" fontSize="24" fontWeight="bold" fill="#333">
+              <tspan x="28%" dy="-5" fontSize="24" fontWeight="bold" fill={textColor}>
                 {totalNights}
               </tspan>
             </text>
 
             <Pie
               data={chartData}
-              cx="35%" // Зсуваємо графік ліворуч (за замовчуванням 50%)
-              cy="50%" // Центр по вертикалі
-              innerRadius={40} // Робить графік "кільцем"
+              cx="35%"
+              cy="50%"
+              innerRadius={40}
               outerRadius={70}
-              paddingAngle={2} // Відступи між сегментами
+              paddingAngle={2}
               dataKey="value"
-              labelLine={false} // Вимикаємо зовнішні лінії-вказівники
-              label={renderCustomizedLabel} // Наші відсотки всередині
-              stroke="none" // Прибираємо бордери навколо шматочків
+              labelLine={false}
+              label={renderCustomizedLabel}
+              stroke="none"
             >
               {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>
-            
-            {/* Тултіп при наведенні */}
-            <Tooltip 
-            formatter={(value: number | undefined) => [`${value || 0} ночей`, 'Кількість']} 
-            contentStyle={{ 
-                borderRadius: '8px', 
-                border: 'none', 
+
+            <Tooltip
+              formatter={(value: number | undefined) => [`${value || 0} ночей`, 'Кількість']}
+              contentStyle={{
+                borderRadius: '8px',
+                border: 'none',
                 boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                backgroundColor: '#fff',
-                color: '#333'
-            }}
+                backgroundColor: tooltipBg,
+                color: tooltipColor,
+              }}
             />
-            
-            {/* Легенда справа */}
-            <Legend 
-              verticalAlign="middle" 
-              align="right" 
+
+            <Legend
+              verticalAlign="middle"
+              align="right"
               layout="vertical"
-              iconType="circle" // Круглі іконки
-              wrapperStyle={{ 
-                right: 50, // Притискаємо до правого краю
-                fontSize: '14px', 
-                color: '#333',
-                lineHeight: '24px' 
+              iconType="circle"
+              wrapperStyle={{
+                right: 50,
+                fontSize: '14px',
+                color: textColor,
+                lineHeight: '24px'
               }}
             />
           </PieChart>

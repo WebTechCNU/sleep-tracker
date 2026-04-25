@@ -13,7 +13,7 @@ interface WeeklyStatsProps {
 
 const WeeklyStats: React.FC<WeeklyStatsProps> = ({ records }) => {
   const activeColor = "#FFAA2B"; 
-  const emptyColor = "#E0E0E0"; // Колір для днів, коли взагалі не було записів (0 год)
+  const emptyColor = "#E0E0E0"; 
 
   // Обробка даних: групуємо записи по днях тижня і рахуємо середнє
   const { chartData, overallAverage } = useMemo(() => {

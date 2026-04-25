@@ -6,7 +6,7 @@
   padding: 16px;
 }
 
-/* Збільшили з 300 → 380px щоб висота блоку була пропорційна до двох рядів карточок */
+
 .circleWrap {
   position: relative;
   width: 380px;
@@ -37,13 +37,7 @@
 
 .phaseSecs {
   font-size: 15px;
-  color: rgba(80, 80, 80, 0.5);
-}
-
-@media (prefers-color-scheme: dark) {
-  .phaseSecs {
-    color: rgba(220, 220, 220, 0.45);
-  }
+  color: var(--text-secondary);
 }
 
 .countdown {

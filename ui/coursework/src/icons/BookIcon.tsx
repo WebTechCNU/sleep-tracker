@@ -1,6 +1,7 @@
+
 export default function BookIcon({ 
     size = 24, 
-    stroke = "#0A1836",
+    stroke = "currentColor",
     className = ""
 }) {
     return (

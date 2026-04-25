@@ -2,70 +2,65 @@ import React, { useMemo } from "react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 import styles from "./SleepDurationChart.module.css";
-
 import { SleepRecord } from '../../types/sleep';
-
 import { parseTimeStringToDecimal } from "../../ParseTime";
-
-
-// Оновлений Tooltip з красивою датою
-const CustomTooltip = ({ active, payload }: any) => {
-  if (active && payload && payload.length) {
-    const data = payload[0].payload; 
-    
-    // Форматуємо дату (наприклад, з "2026-03-13" робимо "13 березня")
-    const dateObj = new Date(data.date);
-    const formattedDate = dateObj.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
-    
-    return (
-      <div style={{
-        backgroundColor: '#1c1c1c',
-        color: '#fff',
-        padding: '12px 16px',
-        borderRadius: '8px',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
-        fontSize: '12px',
-        lineHeight: '1.4'
-      }}>
-        {/* Відформатована дата */}
-        <div style={{ fontWeight: '700', marginBottom: '8px' }}>
-          {formattedDate}
-        </div>
-        
-        <div style={{ marginBottom: '4px' }}>
-          Тривалість: {data.numericDuration} год
-        </div>
-        
-        <div style={{ marginBottom: '4px' }}>
-          Якість: {data.mood || 'Нормально'} 
-        </div>
-        
-        {data.notes && (
-          <div style={{ fontStyle: 'italic', opacity: '0.7', marginTop: '8px' }}>
-            *Нотатка: {data.notes}*
-          </div>
-        )}
-      </div>
-    );
-  }
-  return null;
-};
+import { useTheme } from "../../context/ThemeContext";
 
 const SleepDurationChart: React.FC<{ records: SleepRecord[] }> = ({ records }) => {
-  
-  const chartData = useMemo(() => {
-    const sortedRecords = [...records].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
+  // ─── Кольори залежно від теми ─────────────────────────────────────────────
+  const textColor      = isLight ? '#666'    : '#8a9bb0';
+  const gridColor      = isLight ? '#e0e0e0' : '#2e4057';
+  const tooltipBg      = isLight ? '#1c1c1c' : '#0f1923';
+  const tooltipText    = '#ffffff';
+
+  const chartData = useMemo(() => {
+    const sortedRecords = [...records].sort((a, b) =>
+      new Date(a.date).getTime() - new Date(b.date).getTime()
+    );
     return sortedRecords.map(record => ({
       ...record,
       numericDuration: parseTimeStringToDecimal(record.duration),
     }));
   }, [records]);
 
+  // ─── Кастомний Tooltip ────────────────────────────────────────────────────
+  const CustomTooltip = ({ active, payload }: any) => {
+    if (active && payload && payload.length) {
+      const data = payload[0].payload;
+      const dateObj = new Date(data.date);
+      const formattedDate = dateObj.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+
+      return (
+        <div style={{
+          backgroundColor: tooltipBg,
+          color: tooltipText,
+          padding: '12px 16px',
+          borderRadius: '8px',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+          fontSize: '12px',
+          lineHeight: '1.4'
+        }}>
+          <div style={{ fontWeight: '700', marginBottom: '8px' }}>{formattedDate}</div>
+          <div style={{ marginBottom: '4px' }}>Тривалість: {data.numericDuration} год</div>
+          <div style={{ marginBottom: '4px' }}>Якість: {data.mood || 'Нормально'}</div>
+          {data.notes && (
+            <div style={{ fontStyle: 'italic', opacity: 0.7, marginTop: '8px' }}>
+              *Нотатка: {data.notes}*
+            </div>
+          )}
+        </div>
+      );
+    }
+    return null;
+  };
+
   return (
     <div className={styles.chartContainer}>
       <h3 className={styles.chartTitle}>Тривалість сну</h3>
-      
+
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={chartData}
@@ -74,41 +69,35 @@ const SleepDurationChart: React.FC<{ records: SleepRecord[] }> = ({ records }) =
         >
           <defs>
             <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#FFA726" stopOpacity={1} />
-              <stop offset="95%" stopColor="#FFA726" stopOpacity={0.0} />
+              <stop offset="5%"  stopColor="#FFA726" stopOpacity={1} />
+              <stop offset="95%" stopColor="#FFA726" stopOpacity={0} />
             </linearGradient>
           </defs>
 
-          <CartesianGrid vertical={false} stroke="#e0e0e0" />
+          <CartesianGrid vertical={false} stroke={gridColor} />
 
-          {/* Динамічна вісь X */}
           <XAxis
             dataKey="date"
-            tickFormatter={(fullDate) => {
-              return new Date(fullDate).getDate().toString();
-            }}
+            tickFormatter={(fullDate) => new Date(fullDate).getDate().toString()}
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: '10px', color: '#666' }}
+            tick={{ fontSize: 10, fill: textColor }}
             padding={{ left: 10, right: 10 }}
-         
           />
 
-          {/* Динамічна вісь Y */}
           <YAxis
             axisLine={false}
             tickLine={false}
-            allowDecimals={false} // Забороняємо дробові числа на шкалі (1.5 год і т.д.)
-            domain={[0, 'auto']} // Починаємо з 0, максимум — авто
+            allowDecimals={false}
+            domain={[0, 'auto']}
             tickFormatter={(value) => `${value} год`}
-            tick={{ fontSize: '10px', color: '#666' }}
+            tick={{ fontSize: 10, fill: textColor }}
             width={60}
-          
           />
 
           <Tooltip
             content={<CustomTooltip />}
-            cursor={{ stroke: '#bbb', strokeDasharray: '3 3' }}
+            cursor={{ stroke: gridColor, strokeDasharray: '3 3' }}
           />
 
           <Area

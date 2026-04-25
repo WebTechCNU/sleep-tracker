@@ -14,7 +14,7 @@ export default function FieldResult({recomandTime,generalTime}: Props){
         <>
             <section className={style.field} >
                 <section className={style.iconWrapper} >
-                    <ClockIcon stroke = "#0d1b38" size = {38}  />
+                    <ClockIcon  size = {38}  />
                 </section>
                     <section className={style.timeng}> 
                         <span className={style.recomandTime} >{recomandTime}</span>

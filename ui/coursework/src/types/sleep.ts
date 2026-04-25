@@ -1,11 +1,17 @@
-export type SleepQuality = "Excellent" | "Good" | "Average" | "Bad" | "Terrible";
-
 export interface SleepRecord {
-  id: string;          
-  date: string;        
-  timeSleep: string ;   
-  timeWake: string;    
-  duration: string;    
-  mood: SleepQuality  | string; 
-  notes?: string;      
+    id: number;
+    date: string;
+    timeSleep: string;
+    timeWake: string;
+    duration: string;
+    mood: string;
+    notes?: string;
+}
+
+export interface SleepFormData {
+    timeSleep: string;
+    timeWake: string;
+    duration: string;
+    mood: string;
+    notes: string;
 }

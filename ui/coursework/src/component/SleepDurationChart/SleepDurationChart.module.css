@@ -1,7 +1,7 @@
 .chartContainer {
   height: 250px; 
   border-radius: 24px;
-  background-color: #f0f5f9; 
+  background-color: var(--bg-card); 
   box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
   padding: 24px; 
   display: flex;
@@ -11,6 +11,6 @@
 .chartTitle {
   font-weight: 700;
   font-size: 1.25rem;
-  color: #333;
+  color: var(--text-primary);
   margin: 0 0 16px 0;
 }

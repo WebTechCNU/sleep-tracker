@@ -11,10 +11,10 @@
 }
 
 .modal {
-  background-color: #f4f9fd;
+  background-color: var(--bg-card);
   padding: 10px;
   border-radius: 8px;
-  color: #000;
+  color: var(--text-primary);
   border-radius: 20px;
 
   width: 375px;
@@ -108,7 +108,7 @@
 
 .inptTime::-webkit-datetime-edit-text {
  
-  color: #2a2c2d;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
@@ -118,7 +118,7 @@
 
 .duration{
   font-size: 14px;
-  color: #646768;
+  color: var(--text-secondary);
 }
 
 /* </section> */

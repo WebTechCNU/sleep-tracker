@@ -1,5 +1,7 @@
 .card {
-  background: rgba(255,255,255,0.7);
+  /* Було: background: rgba(255,255,255,0.7) */
+  background: var(--bg-card);
+  opacity: 0.9;
   border-radius: 16px;
   padding: 24px 16px;
   text-align: center;
@@ -13,7 +15,8 @@
   gap: 12px;
 
   text-decoration: none;
-  color: #0a1836;
+  /* Було: color: #0a1836 */
+  color: var(--text-primary);
   transition: all 0.25s ease;
 }
 
@@ -26,7 +29,8 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #87ceeb;
+  
+  background: var(--icon-bg);
 
   display: flex;
   align-items: center;
@@ -35,5 +39,5 @@
 
 .title {
   font-weight: 600;
-  font-size: 18px; 
+  font-size: 18px;
 }

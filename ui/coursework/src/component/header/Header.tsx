@@ -1,24 +1,28 @@
-import  styles  from "./header.module.css";
+import styles from "./header.module.css";
 import StarIcon from "../../icons/StarIcon";
-import { Link } from 'react-router-dom'; 
+import { Link } from 'react-router-dom';
+import { useTheme } from "../../context/ThemeContext";
 
-export default function Header(){
+export default function Header() {
+    const { theme, toggleTheme } = useTheme();
 
-    return(
-        <>
+    return (
         <header className={styles.header}>
-             <div className={styles.leftSide}>
-                <StarIcon/>
+            {/* Лого — веде на головну сторінку */}
+            <Link to="/" className={styles.logo}>
+                <StarIcon />
                 <h1 className={styles.title}>Sleep Helper</h1>
-            </div>
+            </Link>
 
-             <div className={styles.rightSide}>
-                <Link to="/" className={styles.link}>Home</Link>
-                <Link to="/diary" className={styles.link}>Diary</Link>
+            <div className={styles.rightSide}>
+                <Link to="/diary"      className={styles.link}>Diary</Link>
                 <Link to="/statistics" className={styles.link}>Statistics</Link>
+
+                {/* Перемикач теми */}
+                <button className={styles.themeToggle} onClick={toggleTheme}>
+                    {theme === "light" ? "🌙" : "☀️"}
+                </button>
             </div>
         </header>
-        </>
     );
-
 }

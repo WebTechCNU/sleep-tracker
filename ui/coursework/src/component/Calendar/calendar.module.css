@@ -1,16 +1,15 @@
-
-
 .container {
-  background: rgba(255, 255, 255, 0.6);
+  /* Було: background: rgba(255,255,255,0.6) */
+  background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-  
+  /* Було: border: 1px solid rgba(255,255,255,0.4) */
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   border-radius: 20px;
   padding: 20px;
-  width: 100%; 
-  max-width: 400px; 
+  width: 100%;
+  max-width: 400px;
 }
 
 .header {
@@ -23,7 +22,8 @@
 .title {
   font-size: 18px;
   text-transform: capitalize;
-  color: #333;
+  /* Було: color: #333 */
+  color: var(--text-primary);
   margin: 0;
   font-weight: 600;
 }
@@ -33,14 +33,15 @@
   border: none;
   font-size: 18px;
   cursor: pointer;
-  color: #666;
+  /* Було: color: #666 */
+  color: var(--text-secondary);
   padding: 5px 10px;
   border-radius: 8px;
   transition: background 0.2s;
 }
 
 .navButton:hover {
-  background: rgba(0,0,0,0.05);
+  background: var(--bg-card-hover);
 }
 
 .gridHeader,
@@ -53,14 +54,15 @@
 
 .weekdayName {
   font-size: 14px;
-  color: #888;
+  /* Було: color: #888 */
+  color: var(--text-secondary);
   margin-bottom: 10px;
   font-weight: 500;
 }
 
 .day {
   height: 40px;
-  width: 40px; 
+  width: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,15 +72,19 @@
   transition: all 0.2s ease;
   margin: 0 auto;
   user-select: none;
+  /* Було: немає — текст міг не мінятись */
+  color: var(--text-primary);
 }
 
 .day:hover {
-  background-color: rgb(156, 131, 131);
+  background-color: var(--bg-card-hover);
   transform: scale(1.1);
 }
 
 .outsideMonth {
-  color: #ccc;
+  /* Було: color: #ccc */
+  color: var(--text-secondary);
+  opacity: 0.5;
 }
 
 .today {
@@ -88,17 +94,16 @@
 }
 
 .selected {
-  background-color: #2F3E75 !important; 
+  background-color: #2F3E75 !important;
   color: white !important;
   box-shadow: 0 4px 10px rgba(47, 62, 117, 0.3);
 }
 
-
 .selected.outsideMonth {
-    opacity: 0.6;
+  opacity: 0.6;
 }
 
-.inRange{
-    background-color: rgba(47, 62, 117, 0.2);
-    color: #2F3E75;
+.inRange {
+  background-color: rgba(47, 62, 117, 0.2);
+  color: #2F3E75;
 }
