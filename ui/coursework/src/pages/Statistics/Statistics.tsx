@@ -17,8 +17,7 @@ import styles from "./Statistics.module.css";
 
 const API_URL = "http://127.0.0.1:8000/api";
 
-// ─── Групуємо записи одного дня в один ───────────────────────────────────────
-// Якщо за день є 2+ записи — сумуємо duration, беремо mood найдовшого сну
+
 const groupRecordsByDay = (records: SleepRecord[]): SleepRecord[] => {
     const map: Record<string, SleepRecord[]> = {};
 
@@ -30,7 +29,7 @@ const groupRecordsByDay = (records: SleepRecord[]): SleepRecord[] => {
     return Object.entries(map).map(([date, dayRecords]) => {
         if (dayRecords.length === 1) return dayRecords[0];
 
-        // Сумуємо хвилини
+        
         let totalMinutes = 0;
         dayRecords.forEach(r => {
             const [h, m] = r.duration.split(':').map(Number);
@@ -41,7 +40,6 @@ const groupRecordsByDay = (records: SleepRecord[]): SleepRecord[] => {
         const m = totalMinutes % 60;
         const totalDuration = `${h}:${m < 10 ? '0' + m : m}`;
 
-        // Mood беремо від найдовшого запису
         const longest = dayRecords.reduce((a, b) =>
             parseTimeStringToDecimal(a.duration) >= parseTimeStringToDecimal(b.duration) ? a : b
         );
@@ -54,14 +52,13 @@ const groupRecordsByDay = (records: SleepRecord[]): SleepRecord[] => {
     }).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 };
 
-// ─── Рахуємо середню тривалість сну в годинах ────────────────────────────────
+
 const calcAverageHours = (records: SleepRecord[]): number | null => {
     if (records.length === 0) return null;
     const total = records.reduce((sum, r) => sum + parseTimeStringToDecimal(r.duration), 0);
     return Math.round((total / records.length) * 10) / 10;
 };
 
-// ─── Визначаємо загальну якість сну за період ────────────────────────────────
 const MOOD_SCORE: Record<string, number> = {
     Excellent: 5,
     Good: 4,
@@ -83,7 +80,7 @@ const calcOverallQuality = (records: SleepRecord[]): string | null => {
     return "Terrible";
 };
 
-// ─── Фільтруємо записи по періоду ────────────────────────────────────────────
+
 const filterByPeriod = (records: SleepRecord[], start: Date, end: Date): SleepRecord[] => {
     return records.filter(r => {
         const date = parseISO(r.date);
@@ -91,7 +88,7 @@ const filterByPeriod = (records: SleepRecord[], start: Date, end: Date): SleepRe
     });
 };
 
-// ─── Компонент ───────────────────────────────────────────────────────────────
+
 const StatisticsPage: React.FC = () => {
     const { token } = useAuth();
     const [selectedPeriod, setSelectedPeriod] = useState("Місяць");
@@ -100,7 +97,6 @@ const StatisticsPage: React.FC = () => {
     const [allRecords, setAllRecords] = useState<SleepRecord[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    // ─── Завантажуємо всі записи з бека один раз ─────────────────────────────
     useEffect(() => {
         if (!token) return;
 
@@ -126,7 +122,6 @@ const StatisticsPage: React.FC = () => {
         fetchAll();
     }, [token]);
 
-    // ─── Ініціалізація дат (останній місяць) ─────────────────────────────────
     useEffect(() => {
         const today = startOfDay(new Date());
         const initialEnd = subDays(today, 1);
@@ -142,14 +137,12 @@ const StatisticsPage: React.FC = () => {
         setEndDate(end);
     };
 
-    // ─── Записи за поточний період (згруповані по дню) ────────────────────────
     const periodRecords = useMemo(() => {
         if (!startDate || !endDate) return [];
         const filtered = filterByPeriod(allRecords, startDate, endDate);
         return groupRecordsByDay(filtered);
     }, [allRecords, startDate, endDate]);
 
-    // ─── Записи за попередній період (для порівняння) ─────────────────────────
     const prevPeriodRecords = useMemo(() => {
         if (!startDate || !endDate) return [];
         const periodLength = endDate.getTime() - startDate.getTime();
@@ -159,7 +152,6 @@ const StatisticsPage: React.FC = () => {
         return groupRecordsByDay(filtered);
     }, [allRecords, startDate, endDate]);
 
-    // ─── Обчислення карточок ──────────────────────────────────────────────────
     const averageHours = useMemo(() => calcAverageHours(periodRecords), [periodRecords]);
     const prevAverageHours = useMemo(() => calcAverageHours(prevPeriodRecords), [prevPeriodRecords]);
     const comparedPreviousPeriod = useMemo(() => {

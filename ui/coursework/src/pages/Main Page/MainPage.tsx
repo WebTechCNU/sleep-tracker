@@ -20,16 +20,16 @@ export default function MainPage() {
             <Header />
             <section className={styles.mainSection}>
                 <Layout>
-                    <h1 className={styles.headline}>Find your perfect<br /> sleep rhythm</h1>
-                    <p className={styles.subHeadline}>Plan. Relax. Sleep better.</p>
-                    <button className={styles.subButton}>Start your sleep journey</button>
+                    <h1 className={styles.headline}>Знайди свій ідеальний<br /> ритм сну</h1>
+                    <p className={styles.subHeadline}>Плануй. Відпочивай. Спи краще.</p>
+                    <button className={styles.subButton}>Почати свій шлях до сну</button>
 
                     <section className={styles.cardSection}>
-                        <Card to="/diary"      title="Sleep Diary" icon={<BookIcon size={32} />} />
+                        <Card to="/diary"      title="Щоденник сну" icon={<BookIcon size={32} />} />
                         
-                        <Card onClick={() => setIsTipOpen(true)} title="Daily Tip" icon={<LightBulbIcon size={32} />} />
-                        <Card to="/calculator" title="Sleep Calcul" icon={<ClockIcon size={32} />} />
-                        <Card to="/relax"      title="Relax Zone"  icon={<LeafIcon size={32} />} />
+                        <Card onClick={() => setIsTipOpen(true)} title="Порада дня" icon={<LightBulbIcon size={32} />} />
+                        <Card to="/calculator" title="Калькулятор сну" icon={<ClockIcon size={32} />} />
+                        <Card to="/relax"      title="Зона релаксу"  icon={<LeafIcon size={32} />} />
                     </section>
                 </Layout>
             </section>
@@ -37,4 +37,5 @@ export default function MainPage() {
             <DailyTip isOpen={isTipOpen} onClose={() => setIsTipOpen(false)} />
         </>
     );
+
 }

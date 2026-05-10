@@ -41,7 +41,7 @@ export default function Calculator() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Перевірка чи вибрано віковий діапазон
+    
     if (!selectedAge) {
       alert("Будь ласка, виберіть віковий діапазон");
       return;
@@ -55,28 +55,6 @@ export default function Calculator() {
     };
 
     console.log("Відправляємо дані:", formData);
-
-    // try {
-    //   // Відправка на бекенд
-    //   const response = await fetch('/api/calculate-sleep', {
-    //     method: 'POST',
-    //     headers: {
-    //       'Content-Type': 'application/json',
-    //     },
-    //     body: JSON.stringify(formData),
-    //   });
-
-    //   if (response.ok) {
-    //     const result = await response.json();
-    //     console.log("Відповідь від сервера:", result);
-    //     // Тут можна обробити відповідь (показати результати)
-    //   } else {
-    //     console.error("Помилка відправки:", response.statusText);
-    //   }
-    // } catch (error) {
-    //   console.error("Помилка:", error);
-    // }
-
     
   setShowResult(true);
   };

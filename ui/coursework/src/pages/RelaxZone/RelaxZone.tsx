@@ -22,22 +22,20 @@ const TIMER_PRESETS = [
   { label: '15 хв', minutes: 15 },
 ];
 
-// -1 — спеціальне значення «користувач вводить вручну»
 const CUSTOM = -1;
 
 export default function RelaxZone() {
   const [activeSoundId, setActiveSoundId]   = useState<string | null>(null);
   const [selectedMinutes, setSelectedMinutes] = useState<number>(10);
 
-  // Текст у полі вводу (рядок, щоб дозволити порожнє поле під час друку)
+  
   const [customInput, setCustomInput] = useState<string>('');
 
-  // Таймер
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const timerRef  = useRef<ReturnType<typeof setInterval> | null>(null);
   const inputRef  = useRef<HTMLInputElement>(null);
 
-  // ── Хелпер: запустити інтервал відліку ──
+  
   const startInterval = (minutes: number) => {
     clearInterval(timerRef.current!);
     setSecondsLeft(minutes * 60);
@@ -57,7 +55,7 @@ export default function RelaxZone() {
     setSecondsLeft(null);
   };
 
-  // Реагуємо на вмикання/вимикання звуку
+  
   useEffect(() => {
     if (activeSoundId && selectedMinutes !== CUSTOM) {
       startInterval(selectedMinutes);
@@ -67,25 +65,25 @@ export default function RelaxZone() {
     return () => clearInterval(timerRef.current!);
   }, [activeSoundId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ── Вибір пресету ──
+
   const handlePresetSelect = (minutes: number) => {
     setSelectedMinutes(minutes);
     setCustomInput('');
     if (activeSoundId) startInterval(minutes);
   };
 
-  // ── Вибір «Вибраний час» — показуємо input ──
+  
   const handleCustomSelect = () => {
     setSelectedMinutes(CUSTOM);
-    // Фокус на поле трохи пізніше (після ререндеру)
+    
     setTimeout(() => inputRef.current?.focus(), 50);
   };
 
-  // ── Підтвердження кастомного часу (Enter або blur) ──
+
   const applyCustomInput = () => {
     const val = parseInt(customInput, 10);
-    if (!val || val <= 0) return; // некоректне значення — ігноруємо
-    setSelectedMinutes(val);      // тепер selectedMinutes = реальна кількість хвилин
+    if (!val || val <= 0) return; 
+    setSelectedMinutes(val);     
     if (activeSoundId) startInterval(val);
   };
 
@@ -93,7 +91,7 @@ export default function RelaxZone() {
     if (e.key === 'Enter') applyCustomInput();
   };
 
-  // ── Перемикання звуку ──
+ 
   const handleToggle = (id: string) => {
     setActiveSoundId(prev => (prev === id ? null : id));
   };
@@ -114,13 +112,13 @@ export default function RelaxZone() {
 
         <main className={styles.relaxZone}>
 
-          {/* ── Ліворуч: дихальні вправи ── */}
+          
           <section className={styles.breathingExercises}>
             <p className={styles.breathingTitle}>Дихальні вправи</p>
             <BreathingExercises />
           </section>
 
-          {/* ── Праворуч: звуки ── */}
+        
           <section className={styles.soundsForSleep}>
             <div className={styles.soundsHeader}>
 
@@ -133,7 +131,7 @@ export default function RelaxZone() {
                 )}
               </p>
 
-              {/* Таймер-пілюлі */}
+            
               <div className={styles.timerRow}>
 
                 {TIMER_PRESETS.map(opt => (
@@ -148,7 +146,7 @@ export default function RelaxZone() {
 
                 <div className={styles.timerDivider} />
 
-                {/* Кнопка «Вибраний час» або inline-input */}
+                
                 {isCustomMode ? (
                   <div className={styles.customInputWrap}>
                     <input
@@ -177,7 +175,7 @@ export default function RelaxZone() {
               </div>
             </div>
 
-            {/* Грід звукових карточок */}
+            
             <div className={styles.grid}>
               {SOUNDS.map(sound => (
                 <SoundCard

@@ -35,7 +35,7 @@ const Login = () => {
                 return;
             }
 
-            // Зберігаємо токен і юзера в контекст + localStorage
+            
             login(data.token, { name: data.name, email: data.email });
             navigate("/diary");
 

@@ -40,7 +40,7 @@ const Register = () => {
                 return;
             }
 
-            // Одразу логінимо після реєстрації
+            
             login(data.token, { name: data.name, email: data.email });
             navigate("/diary");
 

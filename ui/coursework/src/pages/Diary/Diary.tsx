@@ -68,7 +68,7 @@ export default function Diary() {
         return false;
     };
 
-    // ─── Завантажуємо ВСІ записи з бека один раз при старті ─────────────────
+
     useEffect(() => {
         if (!token) return;
 
@@ -93,16 +93,14 @@ export default function Diary() {
         fetchAll();
     }, [token]);
 
-    // ─── Фільтруємо записи для вибраного дня ────────────────────────────────
-    // Спрацьовує щоразу коли змінюється дата АБО список всіх записів
+    
     useEffect(() => {
         const formattedDate = format(selectedDate, 'yyyy-MM-dd');
         const found = allRecords.filter(r => r.date === formattedDate);
         setDayRecords(found);
     }, [selectedDate, allRecords]);
 
-    // ─── Карта настроїв для календаря ───────────────────────────────────────
-    // Перераховується тільки коли змінюється allRecords
+    
     const sleepMoodMap = useMemo(() => {
         const map: Record<string, { mood: string; duration: number }> = {};
         allRecords.forEach(record => {
@@ -118,13 +116,13 @@ export default function Diary() {
         return finalMap;
     }, [allRecords]);
 
-    // ─── Відкрити модалку для нового запису ─────────────────────────────────
+  
     const handleOpenAddModal = () => {
         setSelectedRecord(null);
         setIsModalOpen(true);
     };
 
-    // ─── CREATE ──────────────────────────────────────────────────────────────
+
     const handleSave = async (formData: SleepFormData) => {
         if (!token) {
             alert("Будь ласка, увійдіть повторно, щоб зберегти запис.");
@@ -165,7 +163,7 @@ export default function Diary() {
         }
     };
 
-    // ─── UPDATE ──────────────────────────────────────────────────────────────
+
     const handleUpdate = async (formData: SleepFormData) => {
         if (!selectedRecord) return;
         if (!token) {
@@ -205,7 +203,7 @@ export default function Diary() {
         }
     };
 
-    // ─── DELETE ──────────────────────────────────────────────────────────────
+    
     const handleDelete = async () => {
         if (!selectedRecord) return;
         if (!token) {

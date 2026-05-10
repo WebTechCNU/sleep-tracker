@@ -15,8 +15,8 @@ export default function Header() {
             </Link>
 
             <div className={styles.rightSide}>
-                <Link to="/diary"      className={styles.link}>Diary</Link>
-                <Link to="/statistics" className={styles.link}>Statistics</Link>
+                <Link to="/diary"      className={styles.link}>Щоденник</Link>
+                <Link to="/statistics" className={styles.link}>Статистика</Link>
 
                 {/* Перемикач теми */}
                 <button className={styles.themeToggle} onClick={toggleTheme}>
